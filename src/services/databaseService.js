@@ -81,6 +81,20 @@ export async function fetchLessons(unitID) {
     }    
 };
 
+export async function fetchLessonContent(lessonID) {
+    const { data, error } = await supabase
+        .from("lesson_content")
+        .select("*")
+        .eq("lesson_id", lessonID)
+        .order("position");
+    if (error) {
+        console.log("Error fetching data: ", error);
+    } else {
+        console.log("Lesson content: ", data);
+        return data;
+    }    
+};
+
 
 // ------ Initial drafts for adding / deleting stacks and cards, will change based on future design -----
 // ------ especially based on whether we are having users, or recommending stacks to users, etc.
