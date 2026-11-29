@@ -1,12 +1,13 @@
-const Lesson = (props) => {
-    const info = props.info
-    const lessonName = info.lessonName
+import { Link } from "react-router";
+
+const Lesson = ({ info }) => {
 
     return ( 
         <div className="lesson">
-            <a href="/read">
-                <h2>{ lessonName }</h2>
-            </a>
+            <Link to={`/read/${info.unit_id}/${info.id}/${info.lesson_name}`}>
+                {/* pass lesson id to review page to search for corresponding lesson content */}
+                <h2>{ info.lesson_name }</h2>
+            </Link>                
         </div>   
      );
 }

@@ -1,18 +1,15 @@
 
 import { useState } from 'react';
 
-const Flashcard = (props) => {
-    const info = props.info
-    const front = info.front
-    const back = info.back
-    // const id = info.id
+const Flashcard = ({ info }) => {
+    const front = info.ch_name;
+    const back = info.en_name;
 
     const [flipped, setFlipped] = useState(false);
+    // false = front, true = back  
     
     const handleFlip = () => {
         setFlipped(!flipped)
-        console.log("State: ", flipped)
-        // false = front
     }
 
     return ( 

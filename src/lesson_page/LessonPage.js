@@ -1,9 +1,17 @@
 import Level from "./Level"
-import * as data from "../TempData";
+import { fetchLevels } from "../services/databaseService";
+import { useEffect, useState } from "react";
 
 const LessonPage = () => {
-    const levels = data.levels
-    console.log(levels)
+    const [levels, setLevels] = useState([]);
+
+    useEffect( () => {
+        async function loadLevels() {
+            const data = await fetchLevels();
+            setLevels(data)
+        }
+        loadLevels();
+    }, [] );
 
     return ( 
         <div className="content">
@@ -23,3 +31,6 @@ export default LessonPage;
 
 
 // Todo: lesson page = map of levels, level = map of units, unit = map of lessons
+
+// TODO 11/25: get the lessons read query and structuring working too!! and then make the drop down menus
+// and then we can work on either linking lessons with stacks of cards, or adding and deleting cards or editing
