@@ -11,16 +11,16 @@ const Options = ({ info }) => {
             {choices.map((object) => {
                 switch (object.type) {
                     case "text":
-                        return <button className='choices-button'><Text info={object}></Text></button>;
+                        return <button key={object.id} className='choices-button'><Text info={object}></Text></button>;
 
                     case "image":
-                        return <button className='choices-button'><Image info={object}></Image></button>;
+                        return <button key={object.id} className='choices-button'><Image info={object}></Image></button>;
 
                     case "audio":
-                        return <button className='choices-button'><Audio info={object}></Audio></button>;
+                        return <button key={object.id} className='choices-button'><Audio info={object}></Audio></button>;
 
                     default:
-                        return <div>ERROR - EMPTY LESSON CONTENT</div>
+                        return <div key={object.id} >ERROR - EMPTY LESSON CONTENT</div>
                     }
                 })
             }
