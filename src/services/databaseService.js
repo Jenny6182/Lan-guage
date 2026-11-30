@@ -95,6 +95,24 @@ export async function fetchLessonContent(lessonID) {
     }    
 };
 
+export function assetUrl(path) {
+  return supabase.storage.from('lesson_assets').getPublicUrl(path).data.publicUrl;
+}
+
+// export async function fetchNextLesson(unitID, currentOrderID) {
+//     // NOTE: currentOrderID is passed in as string not number, so need to convert!!
+//     const { data, error } = await supabase
+//         .from("lessons")
+//         .select("*")
+//         .eq("unit_id", unitID)
+//         .eq("order_id", Number(currentOrderID) + 1)
+//         .maybeSingle();
+//     if (error) {
+//         console.log("Error fetching next lesson:", error);
+//         return null;
+//     } else console.log("FOUND NEXT LESSON: ", data)
+//     return data;
+// }
 
 // ------ Initial drafts for adding / deleting stacks and cards, will change based on future design -----
 // ------ especially based on whether we are having users, or recommending stacks to users, etc.
