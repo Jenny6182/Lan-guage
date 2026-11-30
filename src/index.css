@@ -261,3 +261,34 @@
         0 100%
     );
 }
+
+.back-to-lesson-hint {
+    background-color: #fce8e6;
+    color: #9c4842;
+    border: 1px solid #f3d0cc;
+    border-radius: 12px;
+    padding: 12px 20px;
+    margin: 20px auto;
+    text-align: center;
+    max-width: 400px;
+    font-size: 0.95rem;
+}
+
+.prev-lesson-button {
+    background-color: #f4c66a;
+    border: none;
+    padding: 12px 30px;
+    cursor: pointer;
+
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+
+    clip-path: polygon(
+        25% 0,
+        100% 0,
+        100% 100%,
+        25% 100%,
+        0 50%
+    );
+}
