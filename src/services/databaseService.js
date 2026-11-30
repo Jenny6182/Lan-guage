@@ -95,6 +95,71 @@ export async function fetchLessonContent(lessonID) {
     }    
 };
 
+export function assetUrl(path) {
+  return supabase.storage.from('lesson_assets').getPublicUrl(path).data.publicUrl;
+}
+
+export async function fetchPrevLesson(unitID, currentOrderID) {
+    // NOTE: currentOrderID is passed in as string not number, so need to convert!!
+    const { data, error } = await supabase
+        .from("lessons")
+        .select("*")
+        .eq("unit_id", unitID)
+        .eq("order_id", Number(currentOrderID) - 1)
+        .single(); // remember to use .single else returned object is always an array!!
+    if (data === null) {
+        console.log("No match found!")
+    }; 
+    
+    if (error) {
+        console.log("Error fetching prev lesson:", error);
+        return null;
+    } else {
+        console.log("DB PREV LESSON INFO: ", data)
+        return data;
+    }
+}
+
+export async function fetchNextLesson(unitID, currentOrderID) {
+    // NOTE: currentOrderID is passed in as string not number, so need to convert!!
+    const { data, error } = await supabase
+        .from("lessons")
+        .select("*")
+        .eq("unit_id", unitID)
+        .eq("order_id", Number(currentOrderID) + 1)
+        .single(); // remember to use .single else returned object is always an array!!
+    if (data === null) {
+        console.log("No match found!")
+    }; 
+    
+    if (error) {
+        console.log("Error fetching next lesson:", error);
+        return null;
+    } else {
+        console.log("DB NEXT LESSON INFO: ", data)
+        return data;
+    }
+}
+
+export async function findLastLesson(unitID) {
+    const {data, error} = await supabase
+        .from("lessons")
+        .select("*")
+        .eq("unit_id", unitID)
+        .order("order_id", { ascending: false })
+        .limit(1)
+        .single(); // remember to use .single else returned object is always an array!!
+    if (data == []) {
+        console.log("No match found!")
+    }; 
+    if (error) {
+        console.log("Error finding last lesson:", error);
+        return null;
+    } else {
+        console.log("LAST LESSON INFO: ", data)
+        return data
+    };
+}
 
 // ------ Initial drafts for adding / deleting stacks and cards, will change based on future design -----
 // ------ especially based on whether we are having users, or recommending stacks to users, etc.
