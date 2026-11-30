@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
-import { fetchLessonContent, findLastLesson } from "../services/databaseService";
+import { fetchLessonContent, findLastLesson, fetchNextLesson } from "../services/databaseService";
 import { Link } from "react-router";
 import LessonContent from "./LessonContent";
 
@@ -8,15 +8,18 @@ const ReadPage = () => {
     const { unitID, lessonID, orderID, lessonName } = useParams();
     const unitNumber = Number(unitID)
     const lessonNumber = Number(lessonID)
-    const orderNumber = Number(orderID)
+
+    const [orderNumber, setNextOrderNumber] = useState(Number(orderID));
 
     const [isLast, setIsLast] = useState(false);
     const [lastLesson, setLastLesson] = useState([]);
+    
+    const [nextLessonID, setNextLessonID] = useState([]);
+    const [nextLessonName, setNextLessonName] = useState([]);
+
     const [nextLessonPath, setNextLessonPath] = useState([]);
     
     const [content, setContent] = useState([]);
-    // const [nextLessonID, setNextLessonID] = useState([]);
-    // const [nextLessonName, setNextLessonName] = useState([]);
 
     // check if we are at the last lesson when we first load ReadPage & everytime the url changes
     useEffect( () => {
@@ -34,6 +37,37 @@ const ReadPage = () => {
         
         checkLastLesson();
     }, [unitID, lessonID, orderID])
+
+    function makePath(unitID, lessonID, orderID, lessonName) {
+        const path = `/read/${unitID}/${lessonID}/${orderID}/${lessonName}`
+        return (path)
+    }
+
+    // fetch next lesson meta info to make the next lesson's url!
+    useEffect( () => {
+        async function getNextLesson() {
+            const data = await fetchNextLesson(unitNumber, orderNumber);
+            console.log("NEXT LESSON INFO: ", data);
+            setNextLessonID(data.id);
+            setNextLessonName(data.lesson_name);
+            setNextOrderNumber(orderNumber+1);
+            
+            // Directly use the data here because set state will take time,
+            // and if you use state in here, you will run into the timing issue again!!
+            // just like how you cannot console.log state variables right after you set them!
+            const path = makePath(
+                unitNumber,
+                data.id,
+                orderNumber+1,
+                data.lesson_name
+            );
+
+            console.log("PATH: ", path)
+
+            setNextLessonPath(path)
+        }
+        getNextLesson();
+    }, [])
 
     // re-load lesson content when we first load & everytime the url changes
     useEffect( () => {

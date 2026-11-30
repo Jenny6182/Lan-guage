@@ -106,6 +106,7 @@ export async function fetchNextLesson(unitID, currentOrderID) {
         .select("*")
         .eq("unit_id", unitID)
         .eq("order_id", Number(currentOrderID) + 1)
+        .single(); // remember to use .single else returned object is always an array!!
     if (data == []) {
         console.log("No match found!")
     }; 
@@ -114,6 +115,7 @@ export async function fetchNextLesson(unitID, currentOrderID) {
         console.log("Error fetching next lesson:", error);
         return null;
     } else {
+        console.log("DB NEXT LESSON INFO: ", data)
         return data;
     }
 }
