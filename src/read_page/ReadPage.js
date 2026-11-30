@@ -1,57 +1,66 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
-import { fetchLessonContent } from "../services/databaseService";
+import { fetchLessonContent, findLastLesson } from "../services/databaseService";
 import { Link } from "react-router";
 import LessonContent from "./LessonContent";
 
 const ReadPage = () => {
     const { unitID, lessonID, orderID, lessonName } = useParams();
-    console.log("unit id: ", unitID)
-    console.log("lesson id: ", lessonID);
-    console.log("lesson order id: ", orderID)
-    console.log("lesson name: ", lessonName);
+    const unitNumber = Number(unitID)
+    const lessonNumber = Number(lessonID)
+    const orderNumber = Number(orderID)
 
+    const [isLast, setIsLast] = useState(false);
+    const [lastLesson, setLastLesson] = useState([]);
+    const [nextLessonPath, setNextLessonPath] = useState([]);
+    
     const [content, setContent] = useState([]);
     // const [nextLessonID, setNextLessonID] = useState([]);
     // const [nextLessonName, setNextLessonName] = useState([]);
 
+    // check if we are at the last lesson when we first load ReadPage & everytime the url changes
+    useEffect( () => {
+        async function checkLastLesson() {
+            const data = await findLastLesson(unitNumber);
+            setLastLesson(data);
+            // if current lesson id = last lesson's id, then we are on the last lesson
+            if (data.id === lessonNumber) {
+                setIsLast(true);
+                console.log("This is the last lesson!")
+            } else {
+                setIsLast(false);
+            }
+        } 
+        
+        checkLastLesson();
+    }, [unitID, lessonID, orderID])
+
+    // re-load lesson content when we first load & everytime the url changes
     useEffect( () => {
         async function loadLessonContent() {
             const data = await fetchLessonContent(lessonID);
-            console.log(data)
             setContent(data)
         };
-
-        // async function findNextLessonLink() {
-        //     const data = await fetchNextLesson(unitID, orderID)
-        //     console.log("LALALALLALA: ", data)
-        //     setNextLessonID(data.id);
-        //     setNextLessonName(data.lesson_name);
-        // };
-
         loadLessonContent();
-        // findNextLessonLink();
-    }, [] )
-    // }, [unitID, lessonID, orderID] );
+    }, [unitID, lessonID, orderID]);
+
 
     return ( 
-        <div class="content">
-            <h1 className="lesson-title">Unit {Number(unitID)}: Lesson {Number(orderID)} - {lessonName}</h1>
+        <div className="content">
+            <h1 className="lesson-title">Unit {unitNumber}: Lesson {orderNumber} - {lessonName}</h1>
             <LessonContent info={content}></LessonContent>
             {/* not sure if unitID will correspond to global order of units later on but yeh */}
             {/* order id only correspond to local order of units inside that level */}
             {/* passing content info into lessoncontent for rendering */}
             {/* decide to pass the whole thing or only pass one by one */}
-            <button className='next-lesson-button'>Next Lesson</button>
-
-
-            
+            {/* <button className='next-lesson-button'>Next Lesson</button> */}
             {/* TODO: ADD logic here for lessons that reacth the end of unit and need to go to next unit!! */}
             {/* TODO: FIX URL PARAM bug including title & url, and fetch next lesson!!! */}
             {/* pass lesson id to review page to search for corresponding lesson content */}
-            {/* <Link className='next-lesson-button' to={`/read/${Number(unitID)}/${Number(nextLessonID)}/${Number(orderID)+1}/${nextLessonName}`}>
-                Next lesson
-            </Link>     */}
+            
+            {/* Only render next lesson button when we are not on the last lesson of the unit */}
+
+            {!isLast && <Link className='next-lesson-button' to={nextLessonPath}>Next lesson</Link> }   
 
         </div>
      );
