@@ -99,6 +99,27 @@ export function assetUrl(path) {
   return supabase.storage.from('lesson_assets').getPublicUrl(path).data.publicUrl;
 }
 
+export async function fetchPrevLesson(unitID, currentOrderID) {
+    // NOTE: currentOrderID is passed in as string not number, so need to convert!!
+    const { data, error } = await supabase
+        .from("lessons")
+        .select("*")
+        .eq("unit_id", unitID)
+        .eq("order_id", Number(currentOrderID) - 1)
+        .single(); // remember to use .single else returned object is always an array!!
+    if (data === null) {
+        console.log("No match found!")
+    }; 
+    
+    if (error) {
+        console.log("Error fetching prev lesson:", error);
+        return null;
+    } else {
+        console.log("DB PREV LESSON INFO: ", data)
+        return data;
+    }
+}
+
 export async function fetchNextLesson(unitID, currentOrderID) {
     // NOTE: currentOrderID is passed in as string not number, so need to convert!!
     const { data, error } = await supabase
@@ -107,7 +128,7 @@ export async function fetchNextLesson(unitID, currentOrderID) {
         .eq("unit_id", unitID)
         .eq("order_id", Number(currentOrderID) + 1)
         .single(); // remember to use .single else returned object is always an array!!
-    if (data == []) {
+    if (data === null) {
         console.log("No match found!")
     }; 
     
