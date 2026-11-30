@@ -17,23 +17,23 @@ const LessonContent = ({ info }) => {
             {info.map((object) => {
                 switch (object.type) {
                     case "text":
-                        return <Text info={object}></Text>
+                        return <Text key={object.id} info={object}></Text>
 
                     case "image":
-                        return <Image info={object}></Image>;
+                        return <Image key={object.id} info={object}></Image>;
                     
                     case "audio":
-                        return <Audio info={object}></Audio>;
+                        return <Audio key={object.id} info={object}></Audio>;
 
                     case "box":
-                        return <Box info={object}></Box>;
+                        return <Box key={object.id} info={object}></Box>;
 
                     case "options":
                         console.log(object)
-                        return <Options info={object}></Options>
+                        return <Options key={object.id} info={object}></Options>
 
                     default:
-                        return <div>ERROR - EMPTY LESSON CONTENT</div>
+                        return <div key={object.id} >ERROR - EMPTY LESSON CONTENT</div>
                     }
                 })
             }  
