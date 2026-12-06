@@ -26,7 +26,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/lesson" element={<LessonPage />} />
         <Route path="/flashcard" element={<FlashcardPage />} />
-        <Route path="/review/:stackID" element={<ReviewPage />} />
+        <Route path="/review/:stackID/:stackName" element={<ReviewPage />} />
         {/* when you do /:stuff that's a placeholder to match anything in url */}
         <Route path="/read/:unitID/:lessonID/:orderID/:lessonName" element={<ReadPage />} />
         {/* the paths are the links u want the user to use

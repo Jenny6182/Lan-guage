@@ -161,6 +161,21 @@ export async function findLastLesson(unitID) {
     };
 }
 
+export async function findLessonStack(lessonID) {
+    const {data, error} = await supabase
+        .from("stacks")
+        .select("*")
+        .eq("lesson_id", lessonID)
+        .single(); // remember to use .single else returned object is always an array!!
+    if (error) {
+        console.log("Error finding stack using lessonID:", error);
+        return null;
+    } else {
+        console.log("lesson's corresponding stack: ", data)
+        return data
+    };
+}
+
 // ------ Initial drafts for adding / deleting stacks and cards, will change based on future design -----
 // ------ especially based on whether we are having users, or recommending stacks to users, etc.
 

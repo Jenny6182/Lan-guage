@@ -292,3 +292,61 @@
         0 50%
     );
 }
+
+.lesson-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lesson-flashcard-button {
+    background-color: #F5EBD5;
+    color: #80643B;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.lesson-flashcard-button:hover {
+    background-color: #EDE0C2;
+}
+
+
+/* flashcard stack review page */
+.flashcard-nav-panel {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 12px 4px;
+    max-width: 100%;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+}
+
+.flashcard-nav-item {
+    flex: 0 0 30px;
+    height: 50px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f8f6f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background-color 0.2s ease;
+}
+
+.flashcard-nav-item:hover {
+    background-color: #eee6d6;
+}
+
+.flashcard-nav-item.active {
+    background-color: #F6E8C8;
+    border: 2px solid #D5AE70;
+    font-weight: 700;
+}

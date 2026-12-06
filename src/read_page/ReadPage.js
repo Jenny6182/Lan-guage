@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router";
-import { fetchLessonContent, findLastLesson, fetchNextLesson, fetchPrevLesson } from "../services/databaseService";
+import { findLastLesson, findLessonStack,
+         fetchLessonContent, fetchNextLesson, fetchPrevLesson } from "../services/databaseService";
 import { Link } from "react-router";
 import LessonContent from "./LessonContent";
 
@@ -14,6 +15,8 @@ const ReadPage = () => {
     const [isLast, setIsLast] = useState(false);
     const [nextLessonPath, setNextLessonPath] = useState([]);
     const [prevLessonPath, setPrevLessonPath] = useState([]);
+    const [stackID, setStackID] = useState([]);
+    const [stackName, setStackName] = useState([]);
     const [content, setContent] = useState([]);
 
     // helper for making path
@@ -21,6 +24,21 @@ const ReadPage = () => {
         const path = `/read/${unitID}/${lessonID}/${orderID}/${lessonName}`
         return (path)
     }
+
+    // get stack id so we can link to the correct stack review page for lesson-stack-button
+    useEffect( () => {
+        async function getLessonStackID() {
+            const data = await findLessonStack(lessonNumber)
+            if (data !== null) {
+                setStackID(data.id);
+                setStackName(data.stack_name);
+            } else {
+                console.log("LESSON STACK NOT FOUND")
+            }
+        };
+
+        getLessonStackID();
+    }, [unitID, lessonID, orderID])
 
     // Check if we are at the first lesson when we first load ReadPage & everytime the url changes
     useEffect( () => {
@@ -32,12 +50,7 @@ const ReadPage = () => {
             async function getPrevLesson() {
                 const data = await fetchPrevLesson(unitNumber, orderNumber);
                 if (data !== null) {
-                    const path = makePath(
-                        unitNumber,
-                        data.id,
-                        orderNumber-1,
-                        data.lesson_name
-                        );
+                    const path = makePath(unitNumber, data.id, orderNumber-1, data.lesson_name);
                     console.log("PATH: ", path)
                     setPrevLessonPath(path);
                 }
@@ -66,13 +79,7 @@ const ReadPage = () => {
                     console.log("NEXT LESSON INFO: ", data);
 
                     if (data !== null) {
-                        const path = makePath(
-                            unitNumber,
-                            data.id,
-                            orderNumber+1,
-                            data.lesson_name
-                        );
-
+                        const path = makePath(unitNumber, data.id, orderNumber+1, data.lesson_name);
                         console.log("PATH: ", path)
                         setNextLessonPath(path)
                     } 
@@ -93,12 +100,15 @@ const ReadPage = () => {
         loadLessonContent();
     }, [unitID, lessonID, orderID]);
 
-    
+
     // Render lesson title, lesson content, next and prev lesson button
     return ( 
         <div className="content">
             {/* Show title of lesson */}
-            <h1 className="lesson-title">Unit {unitNumber}: Lesson {orderNumber} - {lessonName}</h1>
+            <div className="lesson-header">
+                <h1 className="lesson-title">Unit {unitNumber}: Lesson {orderNumber} - {lessonName}</h1>
+                <Link className="lesson-flashcard-button" to={`/review/${stackID}/${encodeURIComponent(stackName)}`}>Flashcards for this lesson</Link>
+            </div>
             
             {/* Render lesson content */}
             <LessonContent info={content}></LessonContent>
