@@ -317,36 +317,64 @@
 
 
 /* flashcard stack review page */
+/* Outer container holding all nav items */
+/* Navigation panel */
 .flashcard-nav-panel {
+    width: 100%;
     display: flex;
-    gap: 10px;
+    justify-content: center;
     overflow-x: auto;
     padding: 12px 4px;
-    max-width: 100%;
-    scroll-behavior: smooth;
+    box-sizing: border-box;
     scrollbar-width: thin;
 }
 
-.flashcard-nav-item {
-    flex: 0 0 30px;
-    height: 50px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background-color: #f8f6f0;
+/* Container holding individual nav items */
+.flashcard-nav-items-container {
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 14px;
+    width: max-content;
+}
+
+/* Individual nav item */
+.flashcard-nav-item {
+    flex: 0 0 110px;
+    height: 75px;
+
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 4px;
+
+    background-color: #F7F4ED;
+    border: 2px solid #ddd5c8;
+    border-radius: 10px;
     cursor: pointer;
-    font-size: 0.8rem;
-    transition: background-color 0.2s ease;
 }
 
 .flashcard-nav-item:hover {
     background-color: #eee6d6;
+    border-color: #D5AE70;
+    transform: translateY(-3px);
 }
 
-.flashcard-nav-item.active {
-    background-color: #F6E8C8;
-    border: 2px solid #D5AE70;
-    font-weight: 700;
+/* Overall flashcard stack content */
+.flashcard-stack-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+}
+
+/* Current flashcard container */
+.current-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
 }

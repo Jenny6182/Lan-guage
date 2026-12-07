@@ -6,7 +6,8 @@ const NavItem = ({ info }) => {
     const english = info.en_name;
 
     return ( 
-        <button>
+        // but also give individual component a container
+        <button className="flashcard-nav-item">
             <h2>{chinese}</h2> 
             <h3>{english}</h3>
         </button>    

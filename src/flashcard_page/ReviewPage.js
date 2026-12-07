@@ -53,18 +53,18 @@ const ReviewPage = () => {
             <h3>Stack: {stackName}</h3> 
 
             <div className="flashcard-stack-content">
+                <div className="current-card">
+                    {/* I think something is wrong with this passing info?? */}
+                    {console.log("Current card info: ", currentCard)}
+                    {currentCard && <Flashcard info={cardsInfo[currentCardID]}></Flashcard>}
+                </div>
+
                 <div className="flashcard-nav-panel">
                     {/* should change them to something else that's not flippable
                     but change the current card to clicked card and centering of nav bar to current card
                     when clicked, so should still be button */}
                     {cardsInfo.length > 0 && <StackNav allCards={cardsInfo} currentID={currentCardID}></StackNav>}
                 </div> 
-
-                <div className="current-card">
-                    {/* I think something is wrong with this passing info?? */}
-                    {console.log("Current card info: ", currentCard)}
-                    {currentCard && <Flashcard info={cardsInfo[currentCardID]}></Flashcard>}
-                </div>
             </div>
 
             <button>Add Card</button>
@@ -82,4 +82,4 @@ export default ReviewPage;
 // 1. change central card on click
 // 2. change central card by arrow
 // 3. center the nav bar around the central card
-// 4. make the UI for nav bar better
+// 4. make the UI for nav bar better V

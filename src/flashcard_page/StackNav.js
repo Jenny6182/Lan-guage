@@ -33,9 +33,10 @@ const StackNav = ({ allCards, currentID }) => {
     }
 
     return ( 
-        <div>
+        // give classname to the div surrounding the inner component
+        <div className="flashcard-nav-items-container">
             {rangedCards.map((card) => (
-                <NavItem className="flashcard-nav-item" key={card.id} info={card}/>
+                <NavItem key={card.id} info={card}/>
             ))}           
         </div> 
      );
