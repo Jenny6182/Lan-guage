@@ -46,6 +46,8 @@ const ReviewPage = () => {
             loadCards();
         }, []);
 
+        
+
     return ( 
         <div className="content">
             <h2>Review Page</h2>
