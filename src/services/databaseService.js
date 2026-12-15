@@ -14,24 +14,12 @@ export async function fetchStacks() {
     }
 };
 
-export async function fetchCardIDs(stackID) {
-    const { data, error } = await supabase
-        .from("stack_cards")
-        .select("*")
-        .eq("stack_id", stackID);
-    if (error) {
-        console.log("Error fetching data: ", error);
-    } else {
-        console.log(data);
-        return data;
-    }    
-};
 
-export async function fetchCards(cardIDs) {
-    const { data, error } = await supabase
-        .from("cards")
-        .select("*")
-        .in("id", cardIDs)
+export async function fetchStackCards(stackID) {
+    const { data, error } = await supabase.from("stack_cards")
+        .select("*, cards(*)")
+        .eq("stack_id", stackID)
+        .order("order_in_stack");
     if (error) {
         console.log("Error fetching data: ", error);
     } else {
