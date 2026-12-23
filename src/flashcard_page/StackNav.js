@@ -13,15 +13,39 @@ import { useState, useEffect } from "react";
 const StackNav = ({ allStackCards, currentID, setCurrentID, setCurrentInfo, setCardsArray}) => {
     // remember, props passing is NOT positional, you gotta use the same name as what it's called when passed
 
-    // decide which cards should be displayed in the navbar (rangedcards to map instead of allStackCards)
-    // decide how reordering should work
+    const [rangedCards, setRangedCards] = useState([]);
+    let last_pos = allStackCards.length - 1
 
-    // let rangedCards = []
 
-    // function findRangedCards(allCards) {
-    //     allCards
-    // }
+    // assume allStackCards is always in correct order AND order_in_stack = array position
+    function findRangedCards(currentID) {
+        const resultArray = []
 
+        const currentCard = findCard(currentID)
+        const currentPosition = Number(currentCard.order_in_stack)
+
+        console.log("First stack card: ", allStackCards[0])
+
+        console.log("CURRENT POSITION: ", currentPosition)
+        console.log("FIRST POS: ", currentPosition-2)
+        console.log("LAST POS: ", currentPosition+2)
+
+        for (let i=currentPosition-2; i<=currentPosition+2 ; i++) {
+            
+            if (i < 0 || i > last_pos) {
+                // don't do anything, out of range
+                console.log("INDEX ", i ," IS OUT OF RANGE!")
+            } else {
+                console.log("position to push: ", i)
+                const cardToPush = allStackCards[i]
+                resultArray.push(cardToPush)
+                console.log("PUSHED CARD: ", cardToPush)
+            }
+        }
+
+        setRangedCards(resultArray) // set ranged cards to this new array
+        console.log("RANGED CARDS: ", resultArray)
+    }
 
     function findCard(id) {
         const card = allStackCards.find(item => item.card_id === currentID);
@@ -36,15 +60,15 @@ const StackNav = ({ allStackCards, currentID, setCurrentID, setCurrentInfo, setC
 
     // find ranged cards to display in nav bar again every time allStackCards is changed
     // for example, when order of cards in allStackCards is changed
-    // useEffect(() => {
-    //     findRangedCards(allStackCards)
-    // }, [allStackCards])
+    useEffect(() => {
+        findRangedCards(currentID) 
+    }, [allStackCards, currentID])  // or should this be called only when order of current stacknav range is changed??
 
 
     return ( 
         // give classname to the div surrounding the inner component
         <div className="flashcard-nav-items-container">
-            {allStackCards.map((stackCard) => (
+            {rangedCards.map((stackCard) => (
                 <NavItem key={stackCard.card_id} info={stackCard} 
                 setCurrentID={setCurrentID}/>
             ))}           
@@ -53,6 +77,20 @@ const StackNav = ({ allStackCards, currentID, setCurrentID, setCurrentInfo, setC
 }
 
 
+
+
+
+// TODO:
+// make clicked card in nav bar the center card V
+// finish displaying ranged cards V
+// move the center card when clicking other cards V
+// check why is it that the number of displayed cards is not 5 when reaching middle card??  V
+// (she you) but is 5 when doing the (he you)?? V
+// lol it's because the database order_in_stack start with 1 not 0 lol
+// figure out how to do reordering/order so we can reorder card
+// and then how to add / delete card
+// add button to go to next card when want to see more nav item in nav bar
+// when we change current card need to flip back the card to front!!
 
 
 // Who needs what information?
